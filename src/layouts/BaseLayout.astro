@@ -1,0 +1,18 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import SEOHead from "../components/SEOHead.astro";
+import RestaurantSchema from "../components/RestaurantSchema.astro";
+import MarketingIntegration from "../components/MarketingIntegration.astro";
+interface Props { title?: string; description?: string; transparentHeader?: boolean; structuredData?: boolean; noIndex?: boolean; }
+const { title = "ROMIX | House of Flavours", description = "Romix House of Flavours is a multi-cuisine restaurant featuring Indian and Chinese dishes.", transparentHeader = false, structuredData = false, noIndex = false } = Astro.props;
+const isPublicRelease = import.meta.env.MODE === "release";
+const isLocalProductionPreview = import.meta.env.PROD && !isPublicRelease;
+const pathname = Astro.url.pathname;
+---
+<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#080808" /><SEOHead title={title} description={description} pathname={pathname} noIndex={noIndex} /></head><body>
+  {isLocalProductionPreview && <aside class="preview-notice">LOCAL PRODUCTION PREVIEW · DEVELOPMENT PLACEHOLDERS MAY BE SHOWN</aside>}
+  <a class="skip-link" href="#main-content">Skip to content</a><Header transparent={transparentHeader} pathname={pathname} /><slot />{structuredData && <RestaurantSchema />}<Footer /><WhatsAppButton /><MarketingIntegration />
+</body></html>

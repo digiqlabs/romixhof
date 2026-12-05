@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../config/site";
+import PageHero from "./PageHero.astro";
+interface Props { kind: "privacy" | "terms"; }
+const { kind } = Astro.props;
+const privacy = kind === "privacy";
+const title = privacy ? "Privacy" : "Terms of Use";
+---
+<BaseLayout title={`${title} | ROMIX`} description={`${title} information for the Romix website.`} noIndex={!site.seo.legalPagesApproved}>
+  <main id="main-content"><PageHero title={title} eyebrow="IMPORTANT INFORMATION" description="This page is a draft shell for owner and legal review." assetId="banner-contact" breadcrumbs={[{ label: title }]} compact />
+    <article class="legal-content content-wrap"><p class="legal-review">DRAFT · BUSINESS OWNER AND LEGAL REVIEW REQUIRED BEFORE PUBLICATION</p>
+      <h2>{privacy ? "Privacy notice pending approval" : "Terms pending approval"}</h2>
+      <p>{privacy ? "Romix has not yet approved a privacy notice for this website. The enquiry forms currently prepare a message on your device and do not send or store customer details unless you choose to open and send the WhatsApp message." : "Romix has not yet approved terms for this website. Any published terms should be reviewed by the business owner and legal adviser."}</p>
+      <p>No additional legal terms or data-retention promises are represented by this development page.</p>
+    </article>
+  </main>
+</BaseLayout>

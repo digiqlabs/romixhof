@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "./PageHero.astro";
+import ResponsiveImage from "./ResponsiveImage.astro";
+import SectionHeading from "./SectionHeading.astro";
+import GoldButton from "./GoldButton.astro";
+import { isPublicRelease } from "../config/site";
+import { menuPromises, signatureDishes } from "../data/homepage";
+import manifest from "../data/image-manifest.json";
+const placeholder = (assetId: string) => {
+  const asset = manifest.assets.find((entry) => entry.assetId === assetId);
+  return !asset || asset.isPlaceholder || asset.approvalStatus !== "approved";
+};
+const aboutPhotos = ["hero-chef-cooking", "restaurant-kitchen", "restaurant-team", "restaurant-interior-01"].filter((assetId) => !isPublicRelease || !placeholder(assetId));
+const visibleSignatures = signatureDishes.filter((dish) => !isPublicRelease || dish.verifiedFromPdf);
+---
+<BaseLayout title="About Romix | Multi-cuisine Family Restaurant" description="Discover Romix House of Flavours, a multi-cuisine family restaurant with Indian, tandoori and Chinese dishes, Zafrani biryanis, Hyderabadi Marag and Apricot Delight.">
+  <main id="main-content">
+    <PageHero title="A Celebration of Flavours" eyebrow="THE HOUSE OF FLAVOURS" description="Romix brings Indian cuisine, tandoori specialities, Chinese dishes, biryanis and desserts together at one table." assetId="banner-about" breadcrumbs={[{ label: "About" }]} compact />
+    <section class="about-intro content-wrap"><div><p class="eyebrow">WELCOME TO ROMIX</p><h2>Many flavours.<br /><em>One welcoming table.</em></h2><p>Romix is a multi-cuisine family restaurant offering Indian favourites, tandoori preparations, Chinese dishes, aromatic biryanis and desserts.</p><p>The menu pairs Marag with Baby Khamiri Roti, a Hyderabadi Marag speciality.</p></div>{(!isPublicRelease || !placeholder("brand-story")) && <figure class="about-image"><ResponsiveImage assetId="brand-story" sizes="(min-width: 900px) 44vw, 100vw" /><figcaption>{placeholder("brand-story") ? "Synthetic development illustration · not a Romix photograph" : ""}</figcaption></figure>}</section>
+    {aboutPhotos.length > 0 && <section class="about-editorial content-wrap"><SectionHeading eyebrow="FROM THE KITCHEN" title="Made for gathering" description="A visual preview of Romix's culinary offering." /><div class="about-photo-grid">{aboutPhotos.map((assetId) => <figure><ResponsiveImage assetId={assetId} sizes="(min-width: 900px) 33vw, 100vw" /><figcaption>{placeholder(assetId) ? "Synthetic development illustration" : ""}</figcaption></figure>)}</div></section>}
+    <section class="about-signatures content-wrap"><SectionHeading eyebrow="A TASTE OF ROMIX" title="Signature dishes" description="Selected dishes named in the supplied Romix menu and website brief." />{!isPublicRelease && <p class="development-disclaimer">Some entries from the earlier website brief need menu availability or price confirmation.</p>}<div class="about-signature-list">{visibleSignatures.map((dish) => <p>{dish.name}{"verifiedFromPdf" in dish && !dish.verifiedFromPdf && <small>Needs menu verification · not confirmed in the source PDF</small>}</p>)}</div></section>
+    <section class="about-promise content-wrap"><SectionHeading eyebrow="OUR PROMISE" title="Thoughtfully prepared" description="The commitments stated on the supplied Romix menu." /><ul>{menuPromises.map((promise) => <li>{promise.text}</li>)}</ul></section>
+    <section class="about-cta"><p class="eyebrow">COME TO THE TABLE</p><h2>Discover what sounds good.</h2><GoldButton href="/menu/" variant="solid">Explore the Menu</GoldButton></section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import ResponsiveImage from "./ResponsiveImage.astro";
+import SocialLinks from "./SocialLinks.astro";
+import GoldButton from "./GoldButton.astro";
+import { site, featureEnabled } from "../config/site";
+import { navigation } from "../data/navigation";
+const links = [
+  ...navigation.flatMap((item) => item.children ? item.children : [item]).filter((item) => ["Home", "Lunch Menu", "Dinner Menu", "About", "Contact", "Gallery"].includes(item.label)),
+  ...(featureEnabled("onlineOrdering") ? [{ label: "Order", href: "/order/" }] : []),
+  ...(featureEnabled("catering") ? [{ label: "Catering", href: "/order/catering/" }] : []),
+  ...(featureEnabled("gifts") ? [{ label: "Gifts", href: "/gifts/" }] : []),
+  { label: "Privacy", href: "/privacy/" }, { label: "Terms", href: "/terms/" },
+];
+---
+<footer class="site-footer"><div class="footer-main"><div class="footer-brand"><a href="/" aria-label="Romix home"><ResponsiveImage assetId="romix-logo" fit="contain" /></a><p>{site.tagline}</p><SocialLinks /></div><div><h2>Visit</h2>{site.address ? <address>{site.address}</address> : <p>Location details coming soon.</p>}{site.googleMapsUrl && <a class="text-link" href={site.googleMapsUrl} target="_blank" rel="noreferrer" data-analytics-event="directions_click">Get directions ↗</a>}</div><div><h2>Contact</h2>{site.phone ? <p><a href={`tel:${site.phone}`} data-analytics-event="call_click">{site.phone}</a></p> : <p>Contact details coming soon.</p>}{site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}{site.openingHours.length ? site.openingHours.map((row) => <p>{row.days}<br />{row.hours}</p>) : <p>Opening hours to be announced.</p>}</div><div><h2>Explore</h2><ul class="footer-links">{links.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul></div></div><div class="footer-cta"><span>Gather around something memorable.</span>{featureEnabled("reservations") && <GoldButton href="/reserve/" analyticsEvent="reservation_enquiry_click">Find a Table</GoldButton>}</div><div class="footer-bottom"><span>© {new Date().getFullYear()} ROMIX · HOUSE OF FLAVOURS</span><span>Thoughtfully prepared, warmly shared.</span></div></footer>
