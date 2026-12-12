@@ -9,19 +9,18 @@ const available = galleryItems.flatMap((item) => {
   const asset = manifest.assets.find((entry) => entry.assetId === item.assetId);
   if (!asset || (isPublicRelease && (asset.isPlaceholder || asset.approvalStatus !== "approved"))) return [];
   const src = `/${asset.outputPath.replace(/^public\//, "")}`;
-  return [{ ...item, src, srcset: asset.responsiveVariants.map((entry) => `/${entry.outputPath.replace(/^public\//, "")} ${entry.width}w`).join(", "), width: asset.width, height: asset.height, alt: asset.altText, placeholder: asset.isPlaceholder }];
+  const alt = asset.isPlaceholder ? `${asset.title} visual` : asset.altText;
+  return [{ ...item, src, srcset: asset.responsiveVariants.map((entry) => `/${entry.outputPath.replace(/^public\//, "")} ${entry.width}w`).join(", "), width: asset.width, height: asset.height, alt, placeholder: asset.isPlaceholder }];
 });
 ---
 <BaseLayout title="Gallery | ROMIX" description="Explore the Romix gallery collection.">
   <main id="main-content" class="gallery-page">
     <PageHero title="The Romix Gallery" eyebrow="A GLIMPSE OF ROMIX" description="A visual collection from the Romix table." assetId="banner-gallery" breadcrumbs={[{ label: "Gallery" }]} compact />
     <section class="gallery-content content-wrap">
-      {!isPublicRelease && <p class="development-disclaimer">Development preview · every displayed image is a synthetic illustration, not a photograph of Romix.</p>}
       <div class="gallery-filters" role="group" aria-label="Filter gallery images">{galleryFilters.map((filter, index) => <button type="button" data-gallery-filter={filter} aria-pressed={index === 0 ? "true" : "false"}>{filter}</button>)}</div>
       <p class="gallery-empty" data-gallery-empty hidden={available.length > 0}>No approved images are available in this category yet.</p>
       <div class="gallery-grid" data-gallery-grid>{available.map((item, index) => <figure class="gallery-card" data-gallery-card data-categories={item.categories.join("|")} data-index={index}>
         <button type="button" class="gallery-card__open" data-gallery-open aria-label={`Open image: ${item.title}`}><ResponsiveImage assetId={item.assetId} sizes="(min-width: 1000px) 33vw, (min-width: 650px) 50vw, 100vw" /><span class="gallery-card__title">{item.title}</span></button>
-        {item.placeholder && <figcaption>Synthetic development illustration</figcaption>}
       </figure>)}</div>
     </section>
     <dialog class="gallery-lightbox" data-gallery-lightbox aria-labelledby="gallery-lightbox-title">
@@ -69,7 +68,7 @@ const available = galleryItems.flatMap((item) => {
       image.height = item.height;
       image.alt = item.alt;
       title.textContent = item.title;
-      caption.textContent = item.placeholder ? "Synthetic development illustration · not a Romix photograph" : item.alt;
+      caption.textContent = item.alt;
     };
     const openImage = (card) => {
       const index = Number(card.dataset.index);

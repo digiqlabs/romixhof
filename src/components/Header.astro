@@ -8,13 +8,13 @@ import { Menu, X } from "@lucide/astro";
 import { featureEnabled, site } from "../config/site";
 interface Props { transparent?: boolean; pathname: string }
 const { transparent = false, pathname } = Astro.props;
-const reservationAvailable = featureEnabled("reservations") && Boolean(site.phone || site.canonicalUrl);
+const reservationAvailable = featureEnabled("reservations") && Boolean(site.phone || site.whatsappNumber);
 ---
 <header class:list={["site-header", transparent && "site-header--transparent"]} data-header>
   <TopBar />
   <div class="header-main"><a class="brand-mark" href="/" aria-label="Romix home"><ResponsiveImage assetId="romix-logo" fit="contain" loading="eager" /></a>
     <DesktopNav pathname={pathname} />
-    <div class="header-actions">{reservationAvailable && <GoldButton href="/reserve/" analyticsEvent="reservation_enquiry_click">Find a Table</GoldButton>}<button class="menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded="false" aria-label="Open navigation"><Menu class="menu-toggle__open" size={24} /><X class="menu-toggle__close" size={24} /></button></div>
+    <div class="header-actions">{reservationAvailable && <GoldButton href="/reserve/" variant="solid" analyticsEvent="reservation_enquiry_click">Reserve a Table</GoldButton>}<button class="menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded="false" aria-label="Open navigation"><Menu class="menu-toggle__open" size={24} /><X class="menu-toggle__close" size={24} /></button></div>
   </div>
   <MobileNav pathname={pathname} />
 </header>
@@ -42,6 +42,7 @@ const reservationAvailable = featureEnabled("reservations") && Boolean(site.phon
     button.closest(".nav-item")?.classList.toggle("dropdown-is-open", open);
   }));
   mobile?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+  window.addEventListener("resize", () => { if (window.innerWidth > 900) setOpen(false); });
   window.addEventListener("scroll", () => header?.classList.toggle("is-scrolled", window.scrollY > 24), { passive: true });
   window.addEventListener("keydown", (event) => { if (event.key === "Escape") setOpen(false); });
 </script>

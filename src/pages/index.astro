@@ -23,47 +23,43 @@ const showExteriorImage = !isPublicRelease || !assetIsPlaceholder("restaurant-ex
     {heroSlides.filter((_, index) => manualHeroSlideshow || index === 0).map((slide, index) => <div class="home-hero__slide" data-hero-slide data-active={index === 0} hidden={index !== 0} aria-hidden={index === 0 ? undefined : "true"}>
       <ResponsiveImage assetId={slide.assetId} mobileAssetId={slide.mobileAssetId} loading={index === 0 ? "eager" : "lazy"} priority={index === 0} sizes="100vw" class="home-hero__image" />
       <div class="home-hero__shade"></div>
-      {assetIsPlaceholder(slide.assetId) && index === 0 && <span class="hero-caption">Synthetic development illustration · not a restaurant photograph</span>}
     </div>)}
     <div class="home-hero__content"><p class="eyebrow">ROMIX · HOUSE OF FLAVOURS</p><h1>Where Every Flavour<br /><em>Tells a Story</em></h1><p>Discover signature dishes, aromatic biryanis, flavourful grills and memorable dining.</p><div class="hero-actions"><GoldButton href="/menu/" variant="solid">Explore Our Menu</GoldButton>{featureEnabled("reservations") && <GoldButton href="/reserve/" analyticsEvent="reservation_enquiry_click">Find a Table</GoldButton>}</div></div>
     {manualHeroSlideshow && <div class="home-hero__controls" aria-label="Hero slideshow controls"><button type="button" data-hero-prev aria-label="Previous slide"><ChevronLeft size={21} /></button><span data-hero-count aria-live="polite">01 / 03</span><button type="button" data-hero-next aria-label="Next slide"><ChevronRight size={21} /></button></div>}
   </section>
 
   <section class="home-about" data-reveal aria-labelledby="about-romix-title">
-    <div class="home-about__image-wrap"><ResponsiveImage assetId="brand-story" sizes="(min-width: 900px) 48vw, 100vw" class="home-about__image" />{assetIsPlaceholder("brand-story") && <span class="image-status">Synthetic development illustration</span>}</div>
+    <div class="home-about__image-wrap"><ResponsiveImage assetId="brand-story" sizes="(min-width: 900px) 48vw, 100vw" class="home-about__image" /></div>
     <div class="home-about__copy"><p class="eyebrow">WELCOME TO ROMIX</p><h2 id="about-romix-title">A Celebration<br /><em>of Flavours</em></h2><p>Romix is a multi-cuisine restaurant offering Indian cuisine, tandoori specialities, Chinese dishes, biryanis and desserts.</p><a class="text-cta" href="/about/">Discover Our Story <span aria-hidden="true">↗</span></a></div>
   </section>
 
   {showSignatureDishes && <section class="home-signatures content-wrap" data-reveal aria-labelledby="signature-title">
     <SectionHeading id="signature-title" eyebrow="MADE TO BE REMEMBERED" title="Signature Flavours of Romix" description="Explore a selection of Romix favourites." />
-    {!isPublicRelease && <p class="source-review-note source-review-note--center">Items not found in the menu PDF are shown for development review only.</p>}
     <div class="home-signature-grid">{homepageDishes.map((dish) => <article class="home-dish-card">
       <a href="/menu/" class="home-dish-card__image" aria-label={`${dish.name} — explore the menu`} data-analytics-event="signature_dish_click" data-analytics-label={dish.name}><ResponsiveImage assetId={dish.assetId} sizes="(min-width: 1100px) 33vw, (min-width: 650px) 50vw, 100vw" /></a>
       <h3>{dish.name}</h3>
-      {"verifyAvailabilityAndPrice" in dish && dish.verifyAvailabilityAndPrice && !isPublicRelease && <span class="verification-flag">Menu availability and price to verify · not in source PDF</span>}
     </article>)}</div>
   </section>}
 
   <section class="home-menus" data-reveal aria-labelledby="menus-title">
     <div class="content-wrap"><SectionHeading id="menus-title" eyebrow="SOMETHING FOR EVERY OCCASION" title="Discover Our Menus" description="Find a menu to suit the moment." /></div>
-    <div class="home-menu-grid">{menuCards.map((menu) => <a class="home-menu-card" href={menu.href} aria-label={`Explore ${menu.name}`}><ResponsiveImage assetId={menu.assetId} sizes="(min-width: 1000px) 25vw, (min-width: 650px) 50vw, 85vw" /><span class="home-menu-card__shade"></span><span class="home-menu-card__title">{menu.name}<span aria-hidden="true">↗</span></span></a>)}</div>
+    <div class="home-menu-grid">{menuCards.map((menu) => <a class="home-menu-card" href={menu.href} aria-label={`Explore ${menu.name}`}><span class="home-menu-card__image"><ResponsiveImage assetId={menu.assetId} sizes="(min-width: 1000px) 25vw, (min-width: 650px) 50vw, 85vw" /></span><span class="home-menu-card__title">{menu.name}<span aria-hidden="true">↗</span></span></a>)}</div>
     <div class="section-action"><GoldButton href="/menu/">View Complete Menu</GoldButton></div>
   </section>
 
   {showLunchSpecials && <section class="lunch-feature" data-reveal aria-labelledby="lunch-feature-title">
-    <div class="lunch-feature__image"><ResponsiveImage assetId="lunch-special-combo" sizes="(min-width: 900px) 56vw, 100vw" />{assetIsPlaceholder("lunch-special-combo") && <span class="image-status">Synthetic development illustration</span>}</div>
-    <div class="lunch-feature__copy"><p class="eyebrow">WEEKDAY LUNCH SPECIALS</p><h2 id="lunch-feature-title">Make Your Lunch<br /><em>Break Special</em></h2><ul class="lunch-details"><li>{lunchSpecial.days}</li><li>{lunchSpecial.hours}</li><li>{lunchSpecial.price}</li><li>{lunchSpecial.serving}</li></ul><GoldButton href="/menu/lunch/" variant="solid">Explore Lunch Combos</GoldButton>{!menuPdfVerified && !isPublicRelease && <p class="source-review-note">The menu PDF is not present in this workspace. Offer details are shown from the supplied brief and need source verification before public release.</p>}</div>
+    <div class="lunch-feature__image"><ResponsiveImage assetId="lunch-special-combo" sizes="(min-width: 900px) 56vw, 100vw" /></div>
+    <div class="lunch-feature__copy"><p class="eyebrow">WEEKDAY LUNCH SPECIALS</p><h2 id="lunch-feature-title">Make Your Lunch<br /><em>Break Special</em></h2><ul class="lunch-details"><li>{lunchSpecial.days}</li><li>{lunchSpecial.hours}</li><li>{lunchSpecial.price}</li><li>{lunchSpecial.serving}</li></ul><GoldButton href="/menu/lunch/" variant="solid">Explore Lunch Combos</GoldButton></div>
   </section>}
 
   {showMenuPromises && <section class="home-promises content-wrap" data-reveal aria-labelledby="promises-title">
     <SectionHeading id="promises-title" eyebrow="OUR PROMISE" title="Thoughtfully prepared." description="The commitments listed on the Romix menu." />
     <div class="promise-grid">{menuPromises.map((promise) => <article class="promise-card"><span class="promise-card__icon" aria-hidden="true">{promise.icon === "sparkles" ? <Sparkles size={24} /> : promise.icon === "water" ? <Droplets size={24} /> : promise.icon === "utensils" ? <UtensilsCrossed size={24} /> : <BadgeCheck size={24} />}</span><p>{promise.text}</p></article>)}</div>
-    {!menuPdfVerified && !isPublicRelease && <p class="source-review-note source-review-note--center">Menu PDF not found in the workspace; verify these statements against the original menu before public release.</p>}
   </section>}
 
   {showDiningExperience && <section class="dining-experience" data-reveal aria-labelledby="dining-experience-title">
     <div class="dining-experience__copy"><p class="eyebrow">MORE THAN A MEAL</p><h2 id="dining-experience-title">Dine. Celebrate.<br /><em>Connect.</em></h2><p>Make time for good food and the people around your table.</p>{featureEnabled("privateDining") && <a class="text-cta" href="/private-dining/">Discover Private Dining <span aria-hidden="true">↗</span></a>}</div>
-    <div class="dining-experience__image"><ResponsiveImage assetId="restaurant-interior-01" sizes="(min-width: 900px) 58vw, 100vw" />{assetIsPlaceholder("restaurant-interior-01") && <span class="image-status">Synthetic illustration · does not depict Romix facilities</span>}</div>
+    <div class="dining-experience__image"><ResponsiveImage assetId="restaurant-interior-01" sizes="(min-width: 900px) 58vw, 100vw" /></div>
   </section>}
 
   <section class="bulk-orders content-wrap" data-reveal aria-labelledby="bulk-orders-title">
@@ -89,7 +85,7 @@ const showExteriorImage = !isPublicRelease || !assetIsPlaceholder("restaurant-ex
       {!site.address && !site.openingHours.length && !site.phone && !site.email && <p class="visit-pending">Location, opening hours and contact details will appear here once confirmed.</p>}
       <div class="visit-actions">{site.googleMapsUrl && <a class="text-cta" href={site.googleMapsUrl} target="_blank" rel="noreferrer" data-analytics-event="directions_click">Directions <span aria-hidden="true">↗</span></a>}{featureEnabled("reservations") && <a class="text-cta" href="/reserve/" data-analytics-event="reservation_enquiry_click">Reservation Enquiry <span aria-hidden="true">↗</span></a>}{site.whatsappNumber && <a class="text-cta" href={`https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" data-analytics-event="whatsapp_click">WhatsApp <span aria-hidden="true">↗</span></a>}</div>
     </div>
-    {showExteriorImage && <div class="visit-romix__image"><ResponsiveImage assetId="restaurant-exterior-01" sizes="(min-width: 900px) 52vw, 100vw" />{assetIsPlaceholder("restaurant-exterior-01") && <span class="image-status">Synthetic illustration · not the Romix exterior</span>}</div>}
+    {showExteriorImage && <div class="visit-romix__image"><ResponsiveImage assetId="restaurant-exterior-01" sizes="(min-width: 900px) 52vw, 100vw" /></div>}
   </section>
 </main>
 <script>

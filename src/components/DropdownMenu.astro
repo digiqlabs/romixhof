@@ -1,10 +1,11 @@
 ---
 import type { NavigationItem } from "../data/navigation";
+import { ChevronDown } from "@lucide/astro";
 interface Props { item: NavigationItem; pathname: string }
 const { item, pathname } = Astro.props;
 const active = item.children?.some((child) => pathname.startsWith(child.href)) || pathname === item.href;
 ---
 <li class:list={["nav-item", "nav-item--dropdown", active && "is-active"]}>
-  <a href={item.href} class="nav-link">{item.label}</a><button class="nav-dropdown-toggle" type="button" aria-label={`Show ${item.label} menu`} aria-expanded="false"><span class="nav-chevron" aria-hidden="true">⌄</span></button>
+  <div class="nav-dropdown-control"><a href={item.href} class="nav-link">{item.label}</a><button class="nav-dropdown-toggle" type="button" aria-label={`Show ${item.label} menu`} aria-expanded="false"><ChevronDown size={14} aria-hidden="true" /></button></div>
   <ul class="dropdown-menu">{item.children?.map((child) => <li><a href={child.href} class="dropdown-link" aria-current={pathname === child.href ? "page" : undefined}>{child.label}</a></li>)}</ul>
 </li>

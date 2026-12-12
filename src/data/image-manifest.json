@@ -723,7 +723,7 @@
       "title": "Paneer Pasanda",
       "category": "signature",
       "expectedFilename": "paneer-pasanda.webp",
-      "sourceFilename": "paneer-pasanda.webp",
+      "sourceFilename": "paneer-pasanda.png",
       "outputPath": "public/images/signature/paneer-pasanda.webp",
       "width": 1200,
       "height": 900,
@@ -733,19 +733,19 @@
           "width": 400,
           "height": 300,
           "outputPath": "public/images/signature/paneer-pasanda-400.webp",
-          "fileSizeBytes": 9410
+          "fileSizeBytes": 25232
         },
         {
           "width": 800,
           "height": 600,
           "outputPath": "public/images/signature/paneer-pasanda-800.webp",
-          "fileSizeBytes": 18920
+          "fileSizeBytes": 76692
         },
         {
           "width": 1200,
           "height": 900,
           "outputPath": "public/images/signature/paneer-pasanda.webp",
-          "fileSizeBytes": 33308
+          "fileSizeBytes": 139292
         }
       ],
       "format": "webp",
@@ -755,22 +755,22 @@
         "x": 0.5,
         "y": 0.5
       },
-      "altText": "Illustrated development placeholder for Paneer Pasanda at Romix.",
-      "sourceType": "synthetic",
-      "assetStatus": "placeholder",
-      "approvalStatus": "not-required",
-      "isPlaceholder": true,
-      "checksum": "ebbef45ab5a0c45b2c9c7729ff5dbc4c70dc6ba6a1857b5d04b7962dfb9b32e3",
-      "lastUpdated": "2026-12-05T10:06:49Z",
+      "altText": "Paneer Pasanda at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "8d6a5b732748923a040a3cdb5b1cecd18a8c86947d93c8ef33df659cf9d76216",
+      "lastUpdated": "2026-12-12T14:02:10Z",
       "required": false,
-      "fileSizeBytes": 33308
+      "fileSizeBytes": 139292
     },
     {
       "assetId": "chicken-biryani",
       "title": "Chicken Biryani",
       "category": "signature",
       "expectedFilename": "chicken-biryani.webp",
-      "sourceFilename": "chicken-biryani.webp",
+      "sourceFilename": "chicken-biryani.png",
       "outputPath": "public/images/signature/chicken-biryani.webp",
       "width": 1200,
       "height": 900,
@@ -780,19 +780,19 @@
           "width": 400,
           "height": 300,
           "outputPath": "public/images/signature/chicken-biryani-400.webp",
-          "fileSizeBytes": 7410
+          "fileSizeBytes": 15826
         },
         {
           "width": 800,
           "height": 600,
           "outputPath": "public/images/signature/chicken-biryani-800.webp",
-          "fileSizeBytes": 13746
+          "fileSizeBytes": 44260
         },
         {
           "width": 1200,
           "height": 900,
           "outputPath": "public/images/signature/chicken-biryani.webp",
-          "fileSizeBytes": 23134
+          "fileSizeBytes": 74448
         }
       ],
       "format": "webp",
@@ -802,15 +802,15 @@
         "x": 0.5,
         "y": 0.5
       },
-      "altText": "Illustrated development placeholder for Chicken Biryani at Romix.",
-      "sourceType": "synthetic",
-      "assetStatus": "placeholder",
-      "approvalStatus": "not-required",
-      "isPlaceholder": true,
-      "checksum": "5ee06e4dcfdf241e0e95e3c4721d3bf51d16103d6f0100ee1b04a7a5439d1d75",
-      "lastUpdated": "2026-12-05T10:06:49Z",
+      "altText": "Chicken Biryani at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "ede6714f482c98a16f7a5c101f63294fd8906387dfee8aca00836b5105b1aae6",
+      "lastUpdated": "2026-12-12T14:02:10Z",
       "required": true,
-      "fileSizeBytes": 23134
+      "fileSizeBytes": 74448
     },
     {
       "assetId": "mutton-marag",

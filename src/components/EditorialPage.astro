@@ -11,7 +11,6 @@ const { title, eyebrow, description, assetId, breadcrumb = [], note, cards = [] 
   <main id="main-content"><PageHero title={title} eyebrow={eyebrow} description={description} assetId={assetId} breadcrumbs={breadcrumb} compact />
     <section class="editorial-section content-wrap"><SectionHeading eyebrow="A TABLE FOR EVERY OCCASION" title={title} description={description} /><div class="editorial-copy"><p>{note ?? "Romix brings together generous hospitality and the many flavours that make every gathering feel special. We look forward to welcoming you."}</p></div>
       {cards.length > 0 && <div class="image-card-grid">{cards.map((card) => <a class="image-card" href={card.href ?? "#"}><ResponsiveImage assetId={card.assetId} sizes="(min-width: 900px) 33vw, 100vw" /><span>{card.title}</span></a>)}</div>}
-      {note && <p class="placeholder-copy">Further details will be added when approved restaurant information is available.</p>}
       <div class="editorial-cta"><GoldButton href="/menu/">Explore the menus</GoldButton><GoldButton href="/contact/" variant="solid">Get in touch</GoldButton></div>
     </section>
   </main>
