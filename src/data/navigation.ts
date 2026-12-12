@@ -1,23 +1,23 @@
 import { featureEnabled } from "../config/site";
 
-export interface NavigationItem { label: string; href: string; feature?: "privateDining" | "reservations" | "onlineOrdering" | "catering" | "gifts"; children?: NavigationItem[] }
+export interface NavigationItem { label: string; href: string; feature?: "reservations" | "onlineOrdering" | "catering" | "cateringServices"; children?: NavigationItem[] }
 const items: NavigationItem[] = [
   { label: "Home", href: "/" },
   { label: "Menus", href: "/menu/", children: [
     { label: "Lunch Menu", href: "/menu/lunch/" }, { label: "Dinner Menu", href: "/menu/dinner/" },
     { label: "Drinks Menu", href: "/menu/drinks/" }, { label: "Dessert Menu", href: "/menu/desserts/" },
   ] },
-  { label: "Private Dining", href: "/private-dining/", feature: "privateDining" },
-  { label: "Reserve", href: "/reserve/", feature: "reservations" },
+  { label: "Catering Services", href: "/catering/", feature: "cateringServices" },
   { label: "Order", href: "/order/", children: [
     { label: "Order Online", href: "/order/online/", feature: "onlineOrdering" },
     { label: "Order Catering", href: "/order/catering/", feature: "catering" },
   ] },
-  { label: "Gifts", href: "/gifts/", feature: "gifts" },
   { label: "Restaurant", href: "/about/", children: [
     { label: "About", href: "/about/" }, { label: "Contact", href: "/contact/" },
   ] },
   { label: "Gallery", href: "/gallery/" },
+  { label: "Locate Us", href: "/#locate-us" },
+  { label: "Reserve", href: "/reserve/", feature: "reservations" },
 ];
 export const navigation = items.flatMap((item) => {
   const visibleChildren = item.children?.filter((child) => !child.feature || featureEnabled(child.feature));

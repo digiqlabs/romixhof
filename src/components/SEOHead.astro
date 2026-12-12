@@ -1,10 +1,10 @@
 ---
 import manifest from "../data/image-manifest.json";
 import { canonicalSiteUrl, isPublicRelease, publicIndexingEnabled, site } from "../config/site";
-interface Props { title: string; description: string; pathname: string; noIndex?: boolean; }
-const { title, description, pathname, noIndex = false } = Astro.props;
+interface Props { title: string; description: string; pathname: string; noIndex?: boolean; canonicalUrl?: string; }
+const { title, description, pathname, noIndex = false, canonicalUrl } = Astro.props;
 const canIndex = publicIndexingEnabled && !noIndex;
-const canonical = canonicalSiteUrl ? new URL(pathname, `${canonicalSiteUrl}/`).toString() : undefined;
+const canonical = canonicalUrl || (canonicalSiteUrl ? new URL(pathname, `${canonicalSiteUrl}/`).toString() : undefined);
 const socialAsset = manifest.assets.find((asset) => asset.assetId === "social-share");
 const socialImageReady = Boolean(socialAsset && (!isPublicRelease || (!socialAsset.isPlaceholder && socialAsset.approvalStatus === "approved")));
 const socialImagePath = socialImageReady && socialAsset ? `/${socialAsset.outputPath.replace(/^public\//, "")}` : undefined;
@@ -19,7 +19,7 @@ const iconPath = iconReady && icon ? `/${icon.outputPath.replace(/^public\//, ""
 <meta name="googlebot" content={canIndex ? "index, follow, max-image-preview:large" : "noindex, nofollow, noarchive"} />
 {canonical && <link rel="canonical" href={canonical} />}
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content={`${site.name} · ${site.tagline}`} />
+<meta property="og:site_name" content={`${site.brandName} · ${site.tagline}`} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 {canonical && <meta property="og:url" content={canonical} />}

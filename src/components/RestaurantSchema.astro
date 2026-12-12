@@ -6,24 +6,23 @@ const logoUrl = logo && !logo.isPlaceholder && logo.approvalStatus === "approved
   ? new URL(`/${logo.outputPath.replace(/^public\//, "")}`, canonicalSiteUrl ? `${canonicalSiteUrl}/` : Astro.url.origin).toString()
   : undefined;
 const profiles = [site.facebookUrl, site.instagramUrl, site.youtubeUrl, site.whatsappNumber ? `https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}` : "", site.googleBusinessProfileUrl].filter(Boolean);
-const address = site.address ? {
+const address = site.addressLine1 ? {
   "@type": "PostalAddress",
-  streetAddress: site.address,
-  ...(site.location.locality && { addressLocality: site.location.locality }),
-  ...(site.location.region && { addressRegion: site.location.region }),
-  ...(site.location.postalCode && { postalCode: site.location.postalCode }),
-  ...(site.location.country && { addressCountry: site.location.country }),
+  streetAddress: [site.addressLine1, site.addressLine2, site.locality].filter(Boolean).join(", "),
+  ...(site.city && { addressLocality: site.city }),
+  ...(site.state && { addressRegion: site.state }),
+  ...(site.postalCode && { postalCode: site.postalCode }),
+  ...(site.countryCode && { addressCountry: site.countryCode }),
 } : undefined;
-const hasCoordinates = site.location.latitude !== null && site.location.longitude !== null && Number.isFinite(site.location.latitude) && Number.isFinite(site.location.longitude);
 const restaurant = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
-  "name": site.name,
-  ...(canonicalSiteUrl && { url: `${canonicalSiteUrl}/` }),
+  "name": site.restaurantName,
+  ...(site.websiteUrl && { url: site.websiteUrl }),
   ...(canonicalSiteUrl && { "@id": `${canonicalSiteUrl}/#restaurant` }),
   ...(address && { address }),
-  ...(hasCoordinates && { geo: { "@type": "GeoCoordinates", latitude: site.location.latitude, longitude: site.location.longitude } }),
-  ...(site.phone && { telephone: site.phone }),
+  ...(site.telephone && { telephone: site.telephone }),
+  ...(site.googleMapsLocationUrl && { hasMap: site.googleMapsLocationUrl }),
   ...(site.cuisine.length && { servesCuisine: site.cuisine }),
   ...(site.structuredOpeningHours.length && { openingHoursSpecification: site.structuredOpeningHours.map((entry) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: entry.days.map((day) => `https://schema.org/${day}`), opens: entry.opens, closes: entry.closes })) }),
   ...(logoUrl && { logo: logoUrl }),

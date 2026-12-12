@@ -3,29 +3,37 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ResponsiveImage from "../components/ResponsiveImage.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import GoldButton from "../components/GoldButton.astro";
+import LocateUs from "../components/LocateUs.astro";
 import { BadgeCheck, ChevronLeft, ChevronRight, Droplets, Sparkles, UtensilsCrossed } from "@lucide/astro";
-import { site, featureEnabled, isPublicRelease } from "../config/site";
+import { site, featureEnabled, isPublicRelease, addressLines, directionsUrl } from "../config/site";
 import manifest from "../data/image-manifest.json";
 import { heroSlides, lunchSpecial, menuCards, menuPdfVerified, menuPromises, signatureDishes } from "../data/homepage";
 
-const manualHeroSlideshow = false;
 const assetIsPlaceholder = (assetId: string) => manifest.assets.find((asset) => asset.assetId === assetId)?.isPlaceholder ?? true;
+const heroAssetAvailable = (assetId: string) => {
+  const asset = manifest.assets.find((entry) => entry.assetId === assetId);
+  if (!asset) throw new Error(`Image manifest does not contain assetId: ${assetId}`);
+  return !asset.isPlaceholder && (!isPublicRelease || asset.approvalStatus === "approved");
+};
+const availableHeroSlides = heroSlides.filter((slide) => heroAssetAvailable(slide.assetId));
+const assetIsSynthetic = (assetId: string) => manifest.assets.find((asset) => asset.assetId === assetId)?.sourceType === "synthetic";
 const showLunchSpecials = !isPublicRelease || menuPdfVerified;
 const showMenuPromises = !isPublicRelease || menuPdfVerified;
 const homepageDishes = signatureDishes.filter((dish) => !isPublicRelease || dish.verifiedFromPdf);
 const showSignatureDishes = homepageDishes.length > 0;
-const showDiningExperience = !isPublicRelease || !assetIsPlaceholder("restaurant-interior-01");
 const showExteriorImage = !isPublicRelease || !assetIsPlaceholder("restaurant-exterior-01");
 ---
 <BaseLayout transparentHeader structuredData title="Romix House of Flavours | Multi-cuisine Restaurant" description="Discover Romix House of Flavours, a multi-cuisine restaurant serving Zafrani Chicken Biryani, boneless mutton biryani, lunch combos and Apricot Delight.">
 <main id="main-content" class="romix-home">
-  <section class="home-hero" aria-label="Romix dining highlights" data-hero-carousel data-enabled={manualHeroSlideshow} data-reveal>
-    {heroSlides.filter((_, index) => manualHeroSlideshow || index === 0).map((slide, index) => <div class="home-hero__slide" data-hero-slide data-active={index === 0} hidden={index !== 0} aria-hidden={index === 0 ? undefined : "true"}>
-      <ResponsiveImage assetId={slide.assetId} mobileAssetId={slide.mobileAssetId} loading={index === 0 ? "eager" : "lazy"} priority={index === 0} sizes="100vw" class="home-hero__image" />
-      <div class="home-hero__shade"></div>
-    </div>)}
-    <div class="home-hero__content"><p class="eyebrow">ROMIX · HOUSE OF FLAVOURS</p><h1>Where Every Flavour<br /><em>Tells a Story</em></h1><p>Discover signature dishes, aromatic biryanis, flavourful grills and memorable dining.</p><div class="hero-actions"><GoldButton href="/menu/" variant="solid">Explore Our Menu</GoldButton>{featureEnabled("reservations") && <GoldButton href="/reserve/" analyticsEvent="reservation_enquiry_click">Find a Table</GoldButton>}</div></div>
-    {manualHeroSlideshow && <div class="home-hero__controls" aria-label="Hero slideshow controls"><button type="button" data-hero-prev aria-label="Previous slide"><ChevronLeft size={21} /></button><span data-hero-count aria-live="polite">01 / 03</span><button type="button" data-hero-next aria-label="Next slide"><ChevronRight size={21} /></button></div>}
+  <section class="home-hero" aria-label="Romix dining highlights" data-reveal>
+    <div class="home-hero__content"><p class="eyebrow">ROMIX · HOUSE OF FLAVOURS</p><h1>Where Every Flavour<br /><em>Tells a Story.</em></h1><p>Discover signature dishes, aromatic biryanis, flavourful grills and unforgettable dining experiences.</p><div class="hero-actions"><GoldButton href="/menu/" variant="solid">Explore Our Menu</GoldButton>{featureEnabled("reservations") && <GoldButton href="/reserve/" analyticsEvent="reservation_enquiry_click">Find a Table</GoldButton>}</div></div>
+    {availableHeroSlides.length > 0 && <div class="home-hero__visual" data-hero-carousel role="region" aria-label="Food highlights" aria-roledescription={availableHeroSlides.length > 1 ? "carousel" : undefined}>
+      {availableHeroSlides.map((slide, index) => <div class="home-hero__slide" data-hero-slide data-active={index === 0} aria-hidden={index === 0 ? undefined : "true"} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${availableHeroSlides.length}`}>
+        <ResponsiveImage assetId={slide.assetId} mobileAssetId={heroAssetAvailable(slide.mobileAssetId) ? slide.mobileAssetId : undefined} loading={index === 0 ? "eager" : "lazy"} priority={index === 0} sizes="100vw" class="home-hero__image" />
+        {(assetIsSynthetic(slide.assetId) || (heroAssetAvailable(slide.mobileAssetId) && assetIsSynthetic(slide.mobileAssetId))) && <span class="home-hero__illustration">Illustration</span>}
+      </div>)}
+      {availableHeroSlides.length > 1 && <div class="home-hero__controls" aria-label="Hero slideshow controls" hidden><button type="button" data-hero-prev aria-label="Previous image"><ChevronLeft size={21} /></button><span data-hero-count aria-hidden="true">01 / {String(availableHeroSlides.length).padStart(2, "0")}</span><button type="button" data-hero-next aria-label="Next image"><ChevronRight size={21} /></button><button type="button" data-hero-pause>Pause</button></div>}
+    </div>}
   </section>
 
   <section class="home-about" data-reveal aria-labelledby="about-romix-title">
@@ -57,11 +65,6 @@ const showExteriorImage = !isPublicRelease || !assetIsPlaceholder("restaurant-ex
     <div class="promise-grid">{menuPromises.map((promise) => <article class="promise-card"><span class="promise-card__icon" aria-hidden="true">{promise.icon === "sparkles" ? <Sparkles size={24} /> : promise.icon === "water" ? <Droplets size={24} /> : promise.icon === "utensils" ? <UtensilsCrossed size={24} /> : <BadgeCheck size={24} />}</span><p>{promise.text}</p></article>)}</div>
   </section>}
 
-  {showDiningExperience && <section class="dining-experience" data-reveal aria-labelledby="dining-experience-title">
-    <div class="dining-experience__copy"><p class="eyebrow">MORE THAN A MEAL</p><h2 id="dining-experience-title">Dine. Celebrate.<br /><em>Connect.</em></h2><p>Make time for good food and the people around your table.</p>{featureEnabled("privateDining") && <a class="text-cta" href="/private-dining/">Discover Private Dining <span aria-hidden="true">↗</span></a>}</div>
-    <div class="dining-experience__image"><ResponsiveImage assetId="restaurant-interior-01" sizes="(min-width: 900px) 58vw, 100vw" /></div>
-  </section>}
-
   <section class="bulk-orders content-wrap" data-reveal aria-labelledby="bulk-orders-title">
     <SectionHeading eyebrow="FOR SHARING, BY THE HANDI" title="Bulk Orders" description="Romix favourites for a table with room for more." />
     <div class="bulk-order-grid"><article class="bulk-order-card"><ResponsiveImage assetId="bulk-order-chicken-handi" sizes="(min-width: 800px) 50vw, 100vw" /><div><h3>Zafrani Dawat Style Chicken Handi</h3></div></article><article class="bulk-order-card"><ResponsiveImage assetId="bulk-order-mutton-handi" sizes="(min-width: 800px) 50vw, 100vw" /><div><h3>Zafrani Dawat Style Mutton Handi</h3></div></article><article class="bulk-order-note"><p class="eyebrow">SWEETEN THE GATHERING</p><h3>Sweets by kilogram</h3></article></div>
@@ -77,34 +80,78 @@ const showExteriorImage = !isPublicRelease || !assetIsPlaceholder("restaurant-ex
   <section class="visit-romix" data-reveal aria-labelledby="visit-romix-title">
     <div class="visit-romix__copy"><p class="eyebrow">WE LOOK FORWARD TO WELCOMING YOU</p><h2 id="visit-romix-title">Visit Romix</h2>
       <dl class="visit-details">
-        {site.address && <div><dt>Location</dt><dd>{site.address}</dd></div>}
+        {addressLines.length > 0 && <div><dt>Location</dt><dd>{addressLines.join(", ")}</dd></div>}
         {site.openingHours.map((entry) => <div><dt>{entry.days}</dt><dd>{entry.hours}</dd></div>)}
-        {site.phone && <div><dt>Call</dt><dd><a href={`tel:${site.phone}`} data-analytics-event="call_click">{site.phone}</a></dd></div>}
+        {site.telephone && <div><dt>Call</dt><dd><a href={`tel:${site.telephone}`} data-analytics-event="call_click">{site.displayPhone}</a></dd></div>}
         {site.email && <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>}
       </dl>
-      {!site.address && !site.openingHours.length && !site.phone && !site.email && <p class="visit-pending">Location, opening hours and contact details will appear here once confirmed.</p>}
-      <div class="visit-actions">{site.googleMapsUrl && <a class="text-cta" href={site.googleMapsUrl} target="_blank" rel="noreferrer" data-analytics-event="directions_click">Directions <span aria-hidden="true">↗</span></a>}{featureEnabled("reservations") && <a class="text-cta" href="/reserve/" data-analytics-event="reservation_enquiry_click">Reservation Enquiry <span aria-hidden="true">↗</span></a>}{site.whatsappNumber && <a class="text-cta" href={`https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" data-analytics-event="whatsapp_click">WhatsApp <span aria-hidden="true">↗</span></a>}</div>
+      {!addressLines.length && !site.openingHours.length && !site.telephone && !site.email && <p class="visit-pending">Location, opening hours and contact details will appear here once confirmed.</p>}
+      <div class="visit-actions">{directionsUrl && <a class="text-cta" href={directionsUrl} target="_blank" rel="noopener noreferrer" data-analytics-event="directions_click">Directions <span aria-hidden="true">↗</span></a>}{featureEnabled("reservations") && <a class="text-cta" href="/reserve/" data-analytics-event="reservation_enquiry_click">Reservation Enquiry <span aria-hidden="true">↗</span></a>}{site.whatsappNumber && <a class="text-cta" href={`https://wa.me/${site.whatsappNumber.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" data-analytics-event="whatsapp_click">WhatsApp <span aria-hidden="true">↗</span></a>}</div>
     </div>
     {showExteriorImage && <div class="visit-romix__image"><ResponsiveImage assetId="restaurant-exterior-01" sizes="(min-width: 900px) 52vw, 100vw" /></div>}
   </section>
+  <LocateUs />
 </main>
 <script>
   const carousel = document.querySelector<HTMLElement>("[data-hero-carousel]");
-  if (carousel?.dataset.enabled === "true") {
-    const slides = [...carousel.querySelectorAll<HTMLElement>("[data-hero-slide]")];
-    const count = carousel.querySelector<HTMLElement>("[data-hero-count]");
-    let activeIndex = 0;
-    const showSlide = (index: number) => {
-      activeIndex = (index + slides.length) % slides.length;
-      slides.forEach((slide, slideIndex) => {
-        slide.hidden = slideIndex !== activeIndex;
-        slide.dataset.active = String(slideIndex === activeIndex);
-        slide.setAttribute("aria-hidden", String(slideIndex !== activeIndex));
-      });
-      if (count) count.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  carousel?.querySelectorAll<HTMLImageElement>(".home-hero__image img").forEach((image) => {
+    const hideImage = () => {
+      console.error("Could not load the homepage hero image; showing the dark background.");
+      image.closest("picture")?.remove();
     };
-    carousel.querySelector("[data-hero-prev]")?.addEventListener("click", () => showSlide(activeIndex - 1));
-    carousel.querySelector("[data-hero-next]")?.addEventListener("click", () => showSlide(activeIndex + 1));
+    image.addEventListener("error", hideImage);
+    if (image.complete && !image.naturalWidth) hideImage();
+  });
+  if (carousel) {
+    const slides = [...carousel.querySelectorAll<HTMLElement>("[data-hero-slide]")];
+    const controls = carousel.querySelector<HTMLElement>(".home-hero__controls");
+    const count = carousel.querySelector<HTMLElement>("[data-hero-count]");
+    const pauseButton = carousel.querySelector<HTMLButtonElement>("[data-hero-pause]");
+    if (slides.length > 1 && controls && pauseButton) {
+      controls.hidden = false;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let activeIndex = 0;
+      let paused = false;
+      let hovered = false;
+      let focused = false;
+      let timer: number | undefined;
+      const updatePauseButton = () => {
+        pauseButton.hidden = reducedMotion.matches;
+        pauseButton.textContent = paused ? "Play" : "Pause";
+        pauseButton.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+      };
+      const showSlide = (index: number) => {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          slide.dataset.active = String(slideIndex === activeIndex);
+          slide.setAttribute("aria-hidden", String(slideIndex !== activeIndex));
+        });
+        if (count) count.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      };
+      const schedule = () => {
+        window.clearTimeout(timer);
+        if (!paused && !hovered && !focused && !document.hidden && !reducedMotion.matches) {
+          timer = window.setTimeout(() => { showSlide(activeIndex + 1); schedule(); }, 7000);
+        }
+      };
+      const navigate = (direction: number) => {
+        paused = true;
+        showSlide(activeIndex + direction);
+        updatePauseButton();
+        schedule();
+      };
+      carousel.querySelector("[data-hero-prev]")?.addEventListener("click", () => navigate(-1));
+      carousel.querySelector("[data-hero-next]")?.addEventListener("click", () => navigate(1));
+      pauseButton.addEventListener("click", () => { paused = !paused; updatePauseButton(); schedule(); });
+      carousel.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { hovered = true; schedule(); } });
+      carousel.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") { hovered = false; schedule(); } });
+      carousel.addEventListener("focusin", () => { focused = true; schedule(); });
+      carousel.addEventListener("focusout", (event) => { if (!(event.relatedTarget instanceof Node) || !carousel.contains(event.relatedTarget)) { focused = false; schedule(); } });
+      document.addEventListener("visibilitychange", schedule);
+      reducedMotion.addEventListener("change", () => { updatePauseButton(); schedule(); });
+      updatePauseButton();
+      schedule();
+    }
   }
 
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

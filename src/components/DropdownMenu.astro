@@ -6,6 +6,6 @@ const { item, pathname } = Astro.props;
 const active = item.children?.some((child) => pathname.startsWith(child.href)) || pathname === item.href;
 ---
 <li class:list={["nav-item", "nav-item--dropdown", active && "is-active"]}>
-  <div class="nav-dropdown-control"><a href={item.href} class="nav-link">{item.label}</a><button class="nav-dropdown-toggle" type="button" aria-label={`Show ${item.label} menu`} aria-expanded="false"><ChevronDown size={14} aria-hidden="true" /></button></div>
-  <ul class="dropdown-menu">{item.children?.map((child) => <li><a href={child.href} class="dropdown-link" aria-current={pathname === child.href ? "page" : undefined}>{child.label}</a></li>)}</ul>
+  <div class="nav-dropdown-control"><a href={item.href} class="nav-link" aria-current={pathname === item.href ? "page" : undefined}>{item.label}</a><button class="nav-dropdown-toggle" type="button" aria-label={`${item.label} submenu`} aria-controls={`dropdown-${item.label.toLowerCase()}`} aria-expanded="false"><ChevronDown size={14} aria-hidden="true" /></button></div>
+  <ul class="dropdown-menu" id={`dropdown-${item.label.toLowerCase()}`}>{item.children?.map((child) => <li><a href={child.href} class="dropdown-link" aria-current={pathname === child.href ? "page" : undefined}>{child.label}</a></li>)}</ul>
 </li>

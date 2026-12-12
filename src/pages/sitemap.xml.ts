@@ -9,11 +9,10 @@ export const GET: APIRoute = () => {
   const paths = new Set<string>();
   if (publicIndexingEnabled) {
     ["/", "/menu/", "/menu/lunch/", "/menu/dinner/", "/menu/drinks/", "/menu/desserts/", "/about/", "/contact/", "/gallery/"].forEach((path) => paths.add(path));
-    if (featureEnabled("privateDining")) paths.add("/private-dining/");
     if (featureEnabled("reservations")) paths.add("/reserve/");
+    if (featureEnabled("cateringServices")) paths.add("/catering");
     if (featureEnabled("onlineOrdering")) { paths.add("/order/"); paths.add("/order/online/"); }
     if (featureEnabled("catering")) paths.add("/order/catering/");
-    if (featureEnabled("gifts")) paths.add("/gifts/");
     if (featureEnabled("offers")) {
       const approvedCampaigns = campaignLandingPages.filter((campaign) => campaign.approval === "approved");
       if (approvedCampaigns.length) {

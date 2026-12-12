@@ -38,7 +38,7 @@ The asset gallery is only served by Astro development mode at <http://localhost:
 
 ## Pages and enquiry flows
 
-- Contact details, service URLs, and availability flags live in `src/config/site.ts`. Keep unconfirmed values empty. Public release routes for private dining, reservations, ordering, catering, gifts, and offers remain suppressed until the corresponding feature and required contact channel are configured.
+- Contact details, service URLs, and availability flags live in `src/config/site.ts`. Keep unconfirmed values empty. Public release routes for reservations, ordering, catering, and offers remain suppressed until the corresponding feature and required contact channel are configured.
 - Reservation and catering forms are browser-only: they do not store submissions. They use the `Asia/Kolkata` timezone for date validation and prepare WhatsApp messages through `src/utils/whatsapp.ts`. In local development, a missing WhatsApp number reveals a preview instead of sending anything.
 - The gallery list is in `src/data/gallery.ts` and image paths come from the manifest. Use the native dialog controls for keyboard navigation and close behavior. Placeholder and unapproved gallery imagery is hidden in release builds.
 - Privacy and terms pages are draft shells and must be reviewed by the business owner and legal adviser before publication.

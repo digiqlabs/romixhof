@@ -8,6 +8,29 @@
 
 The matching stem maps to the permanent manifest slot. For example, `reference/images/chicken-biryani.jpg` becomes `public/images/signature/chicken-biryani.webp` plus its 400 px and 800 px variants. Public paths and manifest IDs do not change when a photograph replaces a placeholder, so components do not need edits.
 
+Manifest-backed image URLs include the asset checksum so browsers fetch replacements instead of retaining cached earlier images.
+
+The Our Story artwork uses the `romix-our-story-family-and-flavour` slot. For future replacements, use that filename stem and retain the complete 4:3 composition. The currently supplied artwork is pending release approval.
+
+## Catering photography
+
+The catering page uses labelled synthetic illustrations for local review. Place photographs in `reference/images/` with these filename stems; JPG, PNG, or WebP originals are accepted. The dimensions below are the target output sizes.
+
+| Filename stem | Subject | Target size |
+| --- | --- | --- |
+| `catering-hero-desktop` | Catering buffet, landscape hero | 1920 × 1080 |
+| `catering-hero-mobile` | Catering buffet, portrait hero | 900 × 1200 |
+| `catering-corporate-lunch-boxes` | Corporate lunch boxes | 1200 × 900 |
+| `catering-event-buffet` | Event or party buffet | 1200 × 900 |
+| `catering-food-packets` | Individually packed meals | 1200 × 900 |
+| `catering-biryani-handi` | Biryani handi for the service card | 1200 × 900 |
+| `catering-corporate-special` | Corporate lunch boxes for the feature section | 1200 × 900 |
+| `catering-special-biryani-handi` | Biryani handi for the feature section | 1200 × 900 |
+| `catering-vegetarian-spread` | Vegetarian dishes | 1200 × 900 |
+| `catering-non-vegetarian-spread` | Non-vegetarian dishes | 1200 × 900 |
+
+Sync, review and approve each photograph as described above. Unapproved and synthetic catering imagery is not rendered in public release builds.
+
 Photographs are auto-oriented from EXIF, cropped to the slot using its focal point, resized without enlarging source pixels, and re-encoded to the target format with metadata removed. If a source is smaller than a slot, output is padded and the report flags it for review. Change `focalPoint` in the manifest (normalized 0–1 `x` and `y`) to adjust crops. Desktop and mobile hero filenames match independently; if a desktop hero exists but its `-mobile` counterpart does not, a mobile crop is derived and explicitly flagged for visual review.
 
 ## Review and approval

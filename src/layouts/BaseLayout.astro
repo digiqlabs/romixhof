@@ -6,10 +6,10 @@ import WhatsAppButton from "../components/WhatsAppButton.astro";
 import SEOHead from "../components/SEOHead.astro";
 import RestaurantSchema from "../components/RestaurantSchema.astro";
 import MarketingIntegration from "../components/MarketingIntegration.astro";
-interface Props { title?: string; description?: string; transparentHeader?: boolean; structuredData?: boolean; noIndex?: boolean; }
-const { title = "ROMIX | House of Flavours", description = "Romix House of Flavours is a multi-cuisine restaurant featuring Indian and Chinese dishes.", transparentHeader = false, structuredData = false, noIndex = false } = Astro.props;
+interface Props { title?: string; description?: string; transparentHeader?: boolean; structuredData?: boolean; noIndex?: boolean; canonicalUrl?: string; }
+const { title = "ROMIX | House of Flavours", description = "Romix House of Flavours is a multi-cuisine restaurant featuring Indian and Chinese dishes.", transparentHeader = false, structuredData = false, noIndex = false, canonicalUrl } = Astro.props;
 const pathname = Astro.url.pathname;
 ---
-<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#080808" /><SEOHead title={title} description={description} pathname={pathname} noIndex={noIndex} /></head><body>
+<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#080808" /><SEOHead title={title} description={description} pathname={pathname} noIndex={noIndex} canonicalUrl={canonicalUrl} /></head><body>
   <a class="skip-link" href="#main-content">Skip to content</a><Header transparent={transparentHeader} pathname={pathname} /><slot />{structuredData && <RestaurantSchema />}<Footer /><WhatsAppButton /><MarketingIntegration />
 </body></html>

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import hashlib
+import argparse
 import json
 import math
 import random
@@ -333,12 +334,21 @@ def make_variant(asset: dict, variant: dict) -> tuple[Path, int]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--asset", action="append", help="Generate only the specified asset ID; may be repeated")
+    args = parser.parse_args()
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    selected = set(args.asset or [])
+    unknown = selected - {asset["assetId"] for asset in manifest["assets"]}
+    if unknown:
+        parser.error(f"Unknown asset IDs: {', '.join(sorted(unknown))}")
     generated = 0
     skipped = 0
     total_bytes = 0
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     for asset in manifest["assets"]:
+        if selected and asset["assetId"] not in selected:
+            continue
         base_path = ROOT / asset["outputPath"]
         if not asset.get("isPlaceholder", True):
             skipped += 1

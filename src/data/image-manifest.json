@@ -5,6 +5,293 @@
   "generatedAt": "2026-12-05T09:15:43.448Z",
   "assets": [
     {
+      "assetId": "catering-hero-desktop",
+      "title": "Catering Hero",
+      "category": "promotions",
+      "expectedFilename": "catering-hero-desktop.webp",
+      "sourceFilename": "catering-hero-desktop.webp",
+      "outputPath": "public/images/catering/catering-hero-desktop.webp",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": "16:9",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Indian catering buffet with biryani and vegetarian dishes.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "5f5832125d69479317f392518552f2ab5813d6dfacadb31d13abc30b1eb965a5",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 43874
+    },
+    {
+      "assetId": "catering-hero-mobile",
+      "title": "Catering Hero Mobile",
+      "category": "promotions",
+      "expectedFilename": "catering-hero-mobile.webp",
+      "sourceFilename": "catering-hero-mobile.webp",
+      "outputPath": "public/images/catering/catering-hero-mobile.webp",
+      "width": 900,
+      "height": 1200,
+      "aspectRatio": "3:4",
+      "responsiveVariants": [
+        {
+          "width": 900,
+          "height": 1200,
+          "outputPath": "public/images/catering/catering-hero-mobile.webp",
+          "fileSizeBytes": 33018
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Indian catering buffet with biryani and vegetarian dishes.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "8b9ca882a0b72c2361d248ac5489c82c1ff28026b847e5d6665374c882bcad70",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 33018
+    },
+    {
+      "assetId": "catering-corporate-lunch-boxes",
+      "title": "Corporate Lunch Boxes",
+      "category": "promotions",
+      "expectedFilename": "catering-corporate-lunch-boxes.webp",
+      "sourceFilename": "catering-corporate-lunch-boxes.webp",
+      "outputPath": "public/images/catering/catering-corporate-lunch-boxes.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Corporate lunch boxes for catering.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "9d775f200cd69eb2672cdd307e0e0dd2a5748e090b5b85ca5994c966d0ed007f",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 35854
+    },
+    {
+      "assetId": "catering-event-buffet",
+      "title": "Event Buffet",
+      "category": "promotions",
+      "expectedFilename": "catering-event-buffet.webp",
+      "sourceFilename": "catering-event-buffet.webp",
+      "outputPath": "public/images/catering/catering-event-buffet.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "A catering buffet for an event.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "83243eeb86f9fdf6f862a80624281a2eca5ceebd8f05e1159836a67570f90387",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 33048
+    },
+    {
+      "assetId": "catering-food-packets",
+      "title": "Food Packets",
+      "category": "promotions",
+      "expectedFilename": "catering-food-packets.webp",
+      "sourceFilename": "catering-food-packets.webp",
+      "outputPath": "public/images/catering/catering-food-packets.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Individually packed catering meals.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "bd9f946ed135df04fded4a75bf71e06cb9d387a23ffad1a0aecb7b366fb50aff",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 32612
+    },
+    {
+      "assetId": "catering-biryani-handi",
+      "title": "Biryani Handi",
+      "category": "promotions",
+      "expectedFilename": "catering-biryani-handi.webp",
+      "sourceFilename": "catering-biryani-handi.webp",
+      "outputPath": "public/images/catering/catering-biryani-handi.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "A handi of biryani for a gathering.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "1afba8f7529f9dc74c1e9efcbcb54dd8d9bfe8c59922b8caf5beaeb8a46a59ef",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 23174
+    },
+    {
+      "assetId": "catering-corporate-special",
+      "title": "Corporate Catering",
+      "category": "promotions",
+      "expectedFilename": "catering-corporate-special.webp",
+      "sourceFilename": "catering-corporate-special.webp",
+      "outputPath": "public/images/catering/catering-corporate-special.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Corporate lunch boxes for a team.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "5bd4413b2b10538dfeee7372a10832f35620eeee46c075139d52dad02b810a80",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 34378
+    },
+    {
+      "assetId": "catering-special-biryani-handi",
+      "title": "Special Biryani Handi",
+      "category": "promotions",
+      "expectedFilename": "catering-special-biryani-handi.webp",
+      "sourceFilename": "catering-special-biryani-handi.webp",
+      "outputPath": "public/images/catering/catering-special-biryani-handi.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Biryani served in a traditional handi.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "163845acefb6b5702fd5092b25076d70ebe81b2820dafd07e04c9ab2f706615a",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 24518
+    },
+    {
+      "assetId": "catering-vegetarian-spread",
+      "title": "Vegetarian Spread",
+      "category": "promotions",
+      "expectedFilename": "catering-vegetarian-spread.webp",
+      "sourceFilename": "catering-vegetarian-spread.webp",
+      "outputPath": "public/images/catering/catering-vegetarian-spread.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "A selection of vegetarian dishes.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "42e267daa7352cdf31120e342185e0af02a8b6093660d849d1f37a0e0cc95114",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 34226
+    },
+    {
+      "assetId": "catering-non-vegetarian-spread",
+      "title": "Non-Vegetarian Spread",
+      "category": "promotions",
+      "expectedFilename": "catering-non-vegetarian-spread.webp",
+      "sourceFilename": "catering-non-vegetarian-spread.webp",
+      "outputPath": "public/images/catering/catering-non-vegetarian-spread.webp",
+      "width": 1200,
+      "height": 900,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [],
+      "format": "webp",
+      "compressionQuality": 86,
+      "maxTargetFileSize": 409600,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "A selection of non-vegetarian dishes.",
+      "sourceType": "synthetic",
+      "assetStatus": "placeholder",
+      "approvalStatus": "not-required",
+      "isPlaceholder": true,
+      "checksum": "ae8b6c13991a7cb2a25b6b800ab01ead5101191a41dfc62df36f277a2f460eda",
+      "lastUpdated": "2026-12-12T16:37:18Z",
+      "required": false,
+      "fileSizeBytes": 35998
+    },
+    {
       "assetId": "romix-logo",
       "title": "Romix Logo",
       "category": "brand",
@@ -22,15 +309,15 @@
         "x": 0.5,
         "y": 0.5
       },
-      "altText": "Illustrated development placeholder for Romix Logo at Romix.",
-      "sourceType": "synthetic",
-      "assetStatus": "placeholder",
-      "approvalStatus": "not-required",
-      "isPlaceholder": true,
-      "checksum": "66957232d90d12f9f333b20b3dbd8dfdd8a56efc1c793a8f21a9741cbb70dcf1",
-      "lastUpdated": "2026-12-05T10:18:27Z",
+      "altText": "Romix Logo at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "eb48838fad50ef4c3480d94628df37f2beb0f66b79d772fd5fe661329a583b75",
+      "lastUpdated": "2026-12-12T15:04:30Z",
       "required": true,
-      "fileSizeBytes": 10635
+      "fileSizeBytes": 52498
     },
     {
       "assetId": "romix-icon",
@@ -65,7 +352,7 @@
       "title": "Hero Tandoori Grill",
       "category": "hero",
       "expectedFilename": "hero-tandoori-grill.webp",
-      "sourceFilename": "hero-tandoori-grill.webp",
+      "sourceFilename": "hero-tandoori-grill.png.png",
       "outputPath": "public/images/hero/hero-tandoori-grill.webp",
       "width": 1920,
       "height": 1080,
@@ -75,25 +362,25 @@
           "width": 640,
           "height": 360,
           "outputPath": "public/images/hero/hero-tandoori-grill-640.webp",
-          "fileSizeBytes": 9546
+          "fileSizeBytes": 64386
         },
         {
           "width": 960,
           "height": 540,
           "outputPath": "public/images/hero/hero-tandoori-grill-960.webp",
-          "fileSizeBytes": 14242
+          "fileSizeBytes": 134478
         },
         {
           "width": 1280,
           "height": 720,
           "outputPath": "public/images/hero/hero-tandoori-grill-1280.webp",
-          "fileSizeBytes": 19652
+          "fileSizeBytes": 213026
         },
         {
           "width": 1920,
           "height": 1080,
           "outputPath": "public/images/hero/hero-tandoori-grill.webp",
-          "fileSizeBytes": 31648
+          "fileSizeBytes": 310042
         }
       ],
       "format": "webp",
@@ -103,22 +390,22 @@
         "x": 0.5,
         "y": 0.5
       },
-      "altText": "Illustrated development placeholder for Hero Tandoori Grill at Romix.",
-      "sourceType": "synthetic",
-      "assetStatus": "placeholder",
-      "approvalStatus": "not-required",
-      "isPlaceholder": true,
-      "checksum": "7f1b7e904f0c2c3707733368c973a01f5cc2f5799eb619d9ede400847273fc5d",
-      "lastUpdated": "2026-12-05T10:06:49Z",
+      "altText": "Hero Tandoori Grill at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "b20409f48acbb47e8597499a1d996ad99903678468d78ac2234bd0bf4d7fb6f7",
+      "lastUpdated": "2026-12-12T15:44:17Z",
       "required": true,
-      "fileSizeBytes": 31648
+      "fileSizeBytes": 310042
     },
     {
       "assetId": "hero-biryani",
       "title": "Hero Biryani",
       "category": "hero",
       "expectedFilename": "hero-biryani.webp",
-      "sourceFilename": "hero-biryani.webp",
+      "sourceFilename": "hero-biryani.png.png",
       "outputPath": "public/images/hero/hero-biryani.webp",
       "width": 1920,
       "height": 1080,
@@ -128,25 +415,25 @@
           "width": 640,
           "height": 360,
           "outputPath": "public/images/hero/hero-biryani-640.webp",
-          "fileSizeBytes": 8384
+          "fileSizeBytes": 63282
         },
         {
           "width": 960,
           "height": 540,
           "outputPath": "public/images/hero/hero-biryani-960.webp",
-          "fileSizeBytes": 12498
+          "fileSizeBytes": 119758
         },
         {
           "width": 1280,
           "height": 720,
           "outputPath": "public/images/hero/hero-biryani-1280.webp",
-          "fileSizeBytes": 17804
+          "fileSizeBytes": 188592
         },
         {
           "width": 1920,
           "height": 1080,
           "outputPath": "public/images/hero/hero-biryani.webp",
-          "fileSizeBytes": 29670
+          "fileSizeBytes": 272860
         }
       ],
       "format": "webp",
@@ -156,22 +443,22 @@
         "x": 0.5,
         "y": 0.5
       },
-      "altText": "Illustrated development placeholder for Hero Biryani at Romix.",
-      "sourceType": "synthetic",
-      "assetStatus": "placeholder",
-      "approvalStatus": "not-required",
-      "isPlaceholder": true,
-      "checksum": "2bd6b6495e4fb759feeff66f0e1dbc7bb89c7082f1cd7be678f12898b915d388",
-      "lastUpdated": "2026-12-05T10:06:49Z",
+      "altText": "Hero Biryani at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "d209faa7d5625ff6698cad1410dfcab6df5138f7a4e211a98de5a07fadd41321",
+      "lastUpdated": "2026-12-12T15:44:17Z",
       "required": false,
-      "fileSizeBytes": 29670
+      "fileSizeBytes": 272860
     },
     {
       "assetId": "hero-chef-cooking",
       "title": "Hero Chef Cooking",
       "category": "hero",
       "expectedFilename": "hero-chef-cooking.webp",
-      "sourceFilename": "hero-chef-cooking.webp",
+      "sourceFilename": "hero-chef-cooking.png",
       "outputPath": "public/images/hero/hero-chef-cooking.webp",
       "width": 1920,
       "height": 1080,
@@ -181,25 +468,25 @@
           "width": 640,
           "height": 360,
           "outputPath": "public/images/hero/hero-chef-cooking-640.webp",
-          "fileSizeBytes": 7256
+          "fileSizeBytes": 83226
         },
         {
           "width": 960,
           "height": 540,
           "outputPath": "public/images/hero/hero-chef-cooking-960.webp",
-          "fileSizeBytes": 10604
+          "fileSizeBytes": 154900
         },
         {
           "width": 1280,
           "height": 720,
           "outputPath": "public/images/hero/hero-chef-cooking-1280.webp",
-          "fileSizeBytes": 15416
+          "fileSizeBytes": 228282
         },
         {
           "width": 1920,
           "height": 1080,
           "outputPath": "public/images/hero/hero-chef-cooking.webp",
-          "fileSizeBytes": 25618
+          "fileSizeBytes": 357052
         }
       ],
       "format": "webp",
@@ -209,22 +496,22 @@
         "x": 0.5,
         "y": 0.5
       },
-      "altText": "Illustrated development placeholder for Hero Chef Cooking at Romix.",
-      "sourceType": "synthetic",
-      "assetStatus": "placeholder",
-      "approvalStatus": "not-required",
-      "isPlaceholder": true,
-      "checksum": "bbb8fd96e726f5937210627824727e081afe2567f35650e7d329b9305365ae89",
-      "lastUpdated": "2026-12-05T10:06:49Z",
+      "altText": "Hero Chef Cooking at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "48b816ddcb1ee5ff9f7e609047389ba79d26d794438e5adedee90dbf5bb63de3",
+      "lastUpdated": "2026-12-12T15:44:17Z",
       "required": false,
-      "fileSizeBytes": 25618
+      "fileSizeBytes": 357052
     },
     {
       "assetId": "hero-tandoori-grill-mobile",
       "title": "Hero Tandoori Grill Mobile",
       "category": "hero",
       "expectedFilename": "hero-tandoori-grill-mobile.webp",
-      "sourceFilename": "hero-tandoori-grill-mobile.webp",
+      "sourceFilename": "hero-tandoori-grill-mobile.png",
       "outputPath": "public/images/hero/hero-tandoori-grill-mobile.webp",
       "width": 900,
       "height": 1200,
@@ -234,13 +521,13 @@
           "width": 600,
           "height": 800,
           "outputPath": "public/images/hero/hero-tandoori-grill-mobile-600.webp",
-          "fileSizeBytes": 16054
+          "fileSizeBytes": 123998
         },
         {
           "width": 900,
           "height": 1200,
           "outputPath": "public/images/hero/hero-tandoori-grill-mobile.webp",
-          "fileSizeBytes": 24814
+          "fileSizeBytes": 234214
         }
       ],
       "format": "webp",
@@ -250,22 +537,22 @@
         "x": 0.5,
         "y": 0.5
       },
-      "altText": "Illustrated development placeholder for Hero Tandoori Grill Mobile at Romix.",
-      "sourceType": "synthetic",
-      "assetStatus": "placeholder",
-      "approvalStatus": "not-required",
-      "isPlaceholder": true,
-      "checksum": "4f88f7cea2d32c400d4d7b7adbb8d6c60d88e7dd8c0ce15ab365a3c95ff45459",
-      "lastUpdated": "2026-12-05T10:06:49Z",
+      "altText": "Hero Tandoori Grill Mobile at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "dba0f12855cd97aef4d1a332a450195b6cdc90fb774f9b752f07da538539fbe3",
+      "lastUpdated": "2026-12-12T15:44:17Z",
       "required": true,
-      "fileSizeBytes": 24814
+      "fileSizeBytes": 234214
     },
     {
       "assetId": "hero-biryani-mobile",
       "title": "Hero Biryani Mobile",
       "category": "hero",
       "expectedFilename": "hero-biryani-mobile.webp",
-      "sourceFilename": "hero-biryani-mobile.webp",
+      "sourceFilename": "hero-biryani-mobile.png.png",
       "outputPath": "public/images/hero/hero-biryani-mobile.webp",
       "width": 900,
       "height": 1200,
@@ -275,13 +562,13 @@
           "width": 600,
           "height": 800,
           "outputPath": "public/images/hero/hero-biryani-mobile-600.webp",
-          "fileSizeBytes": 14266
+          "fileSizeBytes": 120818
         },
         {
           "width": 900,
           "height": 1200,
           "outputPath": "public/images/hero/hero-biryani-mobile.webp",
-          "fileSizeBytes": 22880
+          "fileSizeBytes": 220852
         }
       ],
       "format": "webp",
@@ -291,22 +578,22 @@
         "x": 0.5,
         "y": 0.5
       },
-      "altText": "Illustrated development placeholder for Hero Biryani Mobile at Romix.",
-      "sourceType": "synthetic",
-      "assetStatus": "placeholder",
-      "approvalStatus": "not-required",
-      "isPlaceholder": true,
-      "checksum": "a4e88362fe9da6e45e43d5fa52410e8879270b89d0d02288c5dfc29ecca3a65c",
-      "lastUpdated": "2026-12-05T10:06:49Z",
+      "altText": "Hero Biryani Mobile at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "6a86ad4d5c0ffc0f3bb18fbd0a5a8288a5015769f110d2f5303a5c2788c65072",
+      "lastUpdated": "2026-12-12T15:44:17Z",
       "required": false,
-      "fileSizeBytes": 22880
+      "fileSizeBytes": 220852
     },
     {
       "assetId": "hero-chef-cooking-mobile",
       "title": "Hero Chef Cooking Mobile",
       "category": "hero",
       "expectedFilename": "hero-chef-cooking-mobile.webp",
-      "sourceFilename": "hero-chef-cooking-mobile.webp",
+      "sourceFilename": "hero-chef-cooking-mobile.png",
       "outputPath": "public/images/hero/hero-chef-cooking-mobile.webp",
       "width": 900,
       "height": 1200,
@@ -316,13 +603,13 @@
           "width": 600,
           "height": 800,
           "outputPath": "public/images/hero/hero-chef-cooking-mobile-600.webp",
-          "fileSizeBytes": 11918
+          "fileSizeBytes": 108954
         },
         {
           "width": 900,
           "height": 1200,
           "outputPath": "public/images/hero/hero-chef-cooking-mobile.webp",
-          "fileSizeBytes": 20226
+          "fileSizeBytes": 178372
         }
       ],
       "format": "webp",
@@ -332,15 +619,15 @@
         "x": 0.5,
         "y": 0.5
       },
-      "altText": "Illustrated development placeholder for Hero Chef Cooking Mobile at Romix.",
-      "sourceType": "synthetic",
-      "assetStatus": "placeholder",
-      "approvalStatus": "not-required",
-      "isPlaceholder": true,
-      "checksum": "d8482bc945183601c405e45d5aefc043b2787cdb3870de91913649421f9d62ef",
-      "lastUpdated": "2026-12-05T10:06:49Z",
+      "altText": "Hero Chef Cooking Mobile at Romix.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "00bcf8c3c85f61d3681fa704167a9a645c4e01b3e3c771dfbea896b92e8ec24a",
+      "lastUpdated": "2026-12-12T15:44:17Z",
       "required": false,
-      "fileSizeBytes": 20226
+      "fileSizeBytes": 178372
     },
     {
       "assetId": "banner-about",
@@ -761,7 +1048,7 @@
       "approvalStatus": "pending",
       "isPlaceholder": false,
       "checksum": "8d6a5b732748923a040a3cdb5b1cecd18a8c86947d93c8ef33df659cf9d76216",
-      "lastUpdated": "2026-12-12T14:02:10Z",
+      "lastUpdated": "2026-12-12T15:04:30Z",
       "required": false,
       "fileSizeBytes": 139292
     },
@@ -808,7 +1095,7 @@
       "approvalStatus": "pending",
       "isPlaceholder": false,
       "checksum": "ede6714f482c98a16f7a5c101f63294fd8906387dfee8aca00836b5105b1aae6",
-      "lastUpdated": "2026-12-12T14:02:10Z",
+      "lastUpdated": "2026-12-12T15:04:30Z",
       "required": true,
       "fileSizeBytes": 74448
     },
@@ -2105,6 +2392,147 @@
       "lastUpdated": "2026-12-05T10:06:49Z",
       "required": false,
       "fileSizeBytes": 35032
+    },
+    {
+      "assetId": "romix-our-story-family-and-flavour",
+      "title": "Romix Our Story",
+      "category": "restaurant",
+      "expectedFilename": "romix-our-story-family-and-flavour.webp",
+      "sourceFilename": "Romix Our Story_ Family and Flavor.png",
+      "outputPath": "public/images/restaurant/romix-our-story-family-and-flavour.webp",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/restaurant/romix-our-story-family-and-flavour-800.webp",
+          "fileSizeBytes": 88378
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/restaurant/romix-our-story-family-and-flavour-1200.webp",
+          "fileSizeBytes": 155264
+        },
+        {
+          "width": 1448,
+          "height": 1086,
+          "outputPath": "public/images/restaurant/romix-our-story-family-and-flavour.webp",
+          "fileSizeBytes": 200008
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 92,
+      "maxTargetFileSize": 2000000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Romix House of Flavours – Our Story, celebrating family dining, authentic flavours, hygiene and quality food.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "2d924c0f9a38b2049e522c7f40d840c67ba0355a68257b054b00844324572a73",
+      "lastUpdated": "2026-12-12T17:12:55Z",
+      "required": false,
+      "fileSizeBytes": 200008
+    },
+    {
+      "assetId": "about-gathering-interior",
+      "title": "Gathering Restaurant Interior",
+      "category": "restaurant",
+      "expectedFilename": "gathering-interior.webp",
+      "sourceFilename": "romix_resturent.png",
+      "outputPath": "public/images/about/gathering-interior.webp",
+      "width": 1568,
+      "height": 1003,
+      "aspectRatio": "1568:1003",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 512,
+          "outputPath": "public/images/about/gathering-interior-800.webp",
+          "fileSizeBytes": 132314
+        },
+        {
+          "width": 1200,
+          "height": 768,
+          "outputPath": "public/images/about/gathering-interior-1200.webp",
+          "fileSizeBytes": 262280
+        },
+        {
+          "width": 1568,
+          "height": 1003,
+          "outputPath": "public/images/about/gathering-interior.webp",
+          "fileSizeBytes": 371142
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 90,
+      "maxTargetFileSize": 2000000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Romix restaurant interiors with modern ambience and seating.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "0cb4a3252098976907fdd05e30405b10155af21b65ae2bca88b08d2af4507eb8",
+      "lastUpdated": "2026-12-12T17:34:01Z",
+      "required": false,
+      "fileSizeBytes": 371142
+    },
+    {
+      "assetId": "about-gathering-food",
+      "title": "Gathering Food Quality",
+      "category": "restaurant",
+      "expectedFilename": "gathering-food.webp",
+      "sourceFilename": "Quality_Without_Compromise_Feast.png",
+      "outputPath": "public/images/about/gathering-food.webp",
+      "width": 1448,
+      "height": 1086,
+      "aspectRatio": "4:3",
+      "responsiveVariants": [
+        {
+          "width": 800,
+          "height": 600,
+          "outputPath": "public/images/about/gathering-food-800.webp",
+          "fileSizeBytes": 148940
+        },
+        {
+          "width": 1200,
+          "height": 900,
+          "outputPath": "public/images/about/gathering-food-1200.webp",
+          "fileSizeBytes": 291292
+        },
+        {
+          "width": 1448,
+          "height": 1086,
+          "outputPath": "public/images/about/gathering-food.webp",
+          "fileSizeBytes": 376088
+        }
+      ],
+      "format": "webp",
+      "compressionQuality": 90,
+      "maxTargetFileSize": 2000000,
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "altText": "Romix food quality spread with biryani, curry, naan and accompaniments.",
+      "sourceType": "original",
+      "assetStatus": "processed",
+      "approvalStatus": "pending",
+      "isPlaceholder": false,
+      "checksum": "1b2cf79964823c9fe07ce1d51e13a56e4cf785a88274b1438149c5f3fb4ed6b4",
+      "lastUpdated": "2026-12-12T17:34:01Z",
+      "required": false,
+      "fileSizeBytes": 376088
     },
     {
       "assetId": "brand-story",
